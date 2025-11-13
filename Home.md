@@ -17,3 +17,6 @@ Ob live in der Halle oder online von unterwegs – BadTourn sorgt für Spannung 
 **Das Ergebnis:**  
 
 Ein System, das Badmintonturniere für alle Beteiligten smarter, einfacher und spannender macht. BadTourn – weil Turniere mehr sein können als nur Zahlen und Tabellen.
+
+## Weitere Ressourcen
+- [Frontend Visual Theme Exploration](design/frontend-spaceport-theme.md)
