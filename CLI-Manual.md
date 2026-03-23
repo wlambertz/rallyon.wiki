@@ -5,7 +5,7 @@ This page documents the RallyOn developer CLI (`ro`) in depth. For a quick cheat
 ## 1. Overview
 
 - `ro` is a Cobra-based CLI that orchestrates builds, tests, deployments, and common developer workflows (`tools/cli/ro/pkg/cmd/root.go`).
-- Commands are grouped by workflow (build/test/run, Docker, Git helpers, deploy, docs, scaffold, telemetry, diagnostics, completion).
+- Commands are grouped by workflow (build/test/run, auth, Docker, Git helpers, deploy, docs, scaffold, telemetry, diagnostics, completion).
 - The CLI reads `ro.yaml` plus `RO_*` environment variables, then merges CLI flags at runtime.
 
 ## 2. Prerequisites & Installation
@@ -116,7 +116,29 @@ ro run service tournamentmgmt --env dev --port 8080
 
 Sets `SPRING_PROFILES_ACTIVE` and `SERVER_PORT` before invoking `spring-boot:run` through Maven (`tools/cli/ro/pkg/cmd/run.go`). Leave the command running until interrupted.
 
-### 4.3 Docker workflows
+### 4.3 Local auth token for Swagger UI
+
+```bash
+RALLYON_CLIENT_SECRET=super-secret ro auth token --format bearer
+```
+
+- Requests a local-development access token from the RallyOn Keycloak realm and prints it to stdout (`tools/cli/ro/pkg/cmd/auth.go`).
+- Defaults target the local bootstrap described in `admin/keycloak/README.md`: Keycloak at `http://localhost:8081`, realm `rallyon`, client `rallyon-api`, user `dev.organizer`.
+- If your shell cannot reach Keycloak at `http://localhost:8081` (for example from a containerized dev environment), override the endpoint with `--server` or `KEYCLOAK_SERVER`.
+- Output formats:
+  - `--format raw` prints only the access token.
+  - `--format bearer` prints `Bearer <token>` for direct Swagger paste.
+  - `--format json` prints token metadata (`access_token`, `token_type`, `expires_in`, `scope`).
+- Override connection and credentials with `--server`, `--realm`, `--client-id`, `--client-secret`, `--username`, `--password`.
+- The command is intentionally local-dev only. It does not provision Keycloak, persist tokens, or replace production auth flows.
+- Typical Swagger flow:
+  - `docker compose -f infrastructure/local/docker-compose.yml up -d`
+  - `export RALLYON_CLIENT_SECRET=super-secret`
+  - `bash admin/keycloak/provision_keycloak.sh`
+  - `ro auth token --format bearer`
+  - Open `http://localhost:8080/swagger-ui/index.html`, click **Authorize**, paste the value.
+
+### 4.4 Docker workflows
 
 - **Image build/push**: `ro docker build [flags]`
   - Tags: `--branch-tag`, `--sha-tag`, `--tag <value>`, `--latest`.
@@ -128,7 +150,7 @@ Sets `SPRING_PROFILES_ACTIVE` and `SERVER_PORT` before invoking `spring-boot:run
 
 All commands delegate to the Docker CLI and respect `--dry-run` where possible (`tools/cli/ro/pkg/cmd/docker.go`).
 
-### 4.4 Git helpers
+### 4.5 Git helpers
 
 `ro git` wraps common flows with sensible defaults (`tools/cli/ro/pkg/cmd/git.go`):
 
@@ -139,7 +161,7 @@ All commands delegate to the Docker CLI and respect `--dry-run` where possible (
 - `ro git push [--force] [--remote <name>] [--branch <name>]` – uses default remote/branch if omitted and enforces clean worktree unless `--yes`.
 - `ro git sync` – pulls with rebase against configured upstream.
 
-### 4.5 Deployments (GitHub Actions)
+### 4.6 Deployments (GitHub Actions)
 
 ```bash
 GITHUB_TOKEN=... ro deploy --env dev --dry-run
@@ -151,7 +173,7 @@ GITHUB_TOKEN=... ro deploy --env dev --dry-run
 - `--check-only` runs safety checks without dispatching the workflow.
 - Summaries are printed in JSON-friendly form; telemetry emits command metrics if enabled.
 
-### 4.6 Documentation generation
+### 4.7 Documentation generation
 
 ```bash
 ro docs generate --wiki --commit-wiki
@@ -161,7 +183,7 @@ ro docs generate --wiki --commit-wiki
 - `--wiki` writes to the vendored `wiki/` directory; `--commit-wiki` stages/commits via `docs.wikiCommitMessage` unless overridden (`tools/cli/ro/pkg/cmd/docs.go`).
 - Content is derived from the actual Cobra command tree, ensuring up-to-date help.
 
-### 4.7 Module scaffolding
+### 4.8 Module scaffolding
 
 ```bash
 ro scaffold module registration \
@@ -173,13 +195,13 @@ ro scaffold module registration \
 - Flags: `--package`, `--base`, `--template-set`, `--dry-run`, `--force`.
 - When `--dry-run` is provided, the command only prints pending writes (`tools/cli/ro/pkg/cmd/scaffold.go`).
 
-### 4.8 Telemetry & diagnostics
+### 4.9 Telemetry & diagnostics
 
 - `ro telemetry status|enable|disable` – shows or prints how to toggle telemetry (`tools/cli/ro/pkg/cmd/telemetry.go`).
 - `RO_TELEMETRY_ENABLED=true` overrides config for one-off opt-ins.
 - `ro doctor` – see §2.1 for details.
 
-### 4.9 Completion & release packaging
+### 4.10 Completion & release packaging
 
 - `ro completion install` – installs completion scripts (see §2.3).
 - Packaging via GoReleaser:
@@ -198,6 +220,7 @@ CI publishes tagged releases through `.github/workflows/ro-release.yml` (`tools/
 |----------|---------|
 | `RO_PROJECT_ROOT`, `RO_PATHS_SERVICEROOT`, etc. | Override corresponding `ro.yaml` keys. |
 | `RO_BUILD_MAVENWRAPPER` | Point to a custom Maven wrapper script. |
+| `RALLYON_CLIENT_SECRET`, `RALLYON_DEV_PASSWORD`, `RALLYON_DEV_USERNAME`, `RALLYON_CLIENT_ID`, `RALLYON_REALM`, `KEYCLOAK_SERVER` | Inputs for `ro auth token` local Keycloak access-token requests. |
 | `RO_DOCKER_IMAGEREPO`, `RO_DOCKER_REGISTRY`, `RO_DOCKER_COMPOSEFILE` | Control Docker defaults. |
 | `RO_DEPLOY_*` | Override deploy repo/workflow/refs/inputs/polling flags. |
 | `RO_DOCS_*` | Redirect documentation outputs and wiki behavior. |

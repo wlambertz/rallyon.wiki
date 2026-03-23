@@ -1,23 +1,48 @@
 # Tournament Management Modulith
 
-Für den Service `service/tournamentmgmt` werden Spring-Modulith-Dokumente als PlantUML-Quellen und AsciiDoc-Dateien erzeugt.
+Die PlantUML- und AsciiDoc-Exporte fuer `service/tournamentmgmt` bleiben die Quelle der Wahrheit im Haupt-Repository unter `service/tournamentmgmt/docs/modulith/generated/`. Dieses Wiki bindet daraus erzeugte SVG-Kopien ein, damit die Diagramme direkt lesbar sind.
 
-## Generierung
+## Aktualisierung
 
-Die Dateien werden absichtlich nicht bei einem normalen `./mvnw test` erzeugt. Zum Aktualisieren der Dokumentation:
+Zuerst die Modulith-Quellen im Haupt-Repository regenerieren:
 
 ```bash
 cd service/tournamentmgmt
 ./mvnw test -Dmodulith.docs=true -Dtest=TournamentmgmtDocumentationTests
 ```
 
-## Ablage
+Danach die Wiki-SVGs aus den `.puml`-Dateien rendern:
 
-Die generierten Dateien liegen unter `wiki/Architecture/generated/tournamentmgmt/`.
+```bash
+./service/tournamentmgmt/docs/modulith/render-wiki-svg.sh
+```
 
-- Übersichtsdiagramm als PlantUML: [generated/tournamentmgmt/components.puml](generated/tournamentmgmt/components.puml)
-- Aggregiertes Dokument: [generated/tournamentmgmt/all-docs.adoc](generated/tournamentmgmt/all-docs.adoc)
+Die gerenderten Wiki-Dateien liegen unter `wiki/Architecture/generated/tournamentmgmt-svg/`.
 
-Zusätzlich werden pro Modul eine PlantUML-Datei `module-<modul>.puml` und eine AsciiDoc-Datei `module-<modul>.adoc` erzeugt.
+## Overview
 
-Die PlantUML-Dateien werden direkt committed, damit die Diagrammquellen im Wiki nachvollziehbar bleiben.
+![Tournamentmgmt overview](generated/tournamentmgmt-svg/components.svg)
+
+## Administration
+
+![Administration module](generated/tournamentmgmt-svg/module-administration.svg)
+
+## Planning
+
+![Planning module](generated/tournamentmgmt-svg/module-planning.svg)
+
+## Setup
+
+![Setup module](generated/tournamentmgmt-svg/module-setup.svg)
+
+## Setup / Phases
+
+![Setup phases module](generated/tournamentmgmt-svg/module-setup.phases.svg)
+
+## Setup / Rules
+
+![Setup rules module](generated/tournamentmgmt-svg/module-setup.rules.svg)
+
+## Setup / Configuration
+
+![Setup configuration module](generated/tournamentmgmt-svg/module-setup.configuration.svg)

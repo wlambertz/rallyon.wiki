@@ -1,5 +1,0 @@
-[%autowidth.stretch, cols="h,a"]
-|===
-|Base package
-|`dev.wlambertz.rallyon.tournamentmgmt.administration`
-|===
