@@ -27,5 +27,6 @@ These instructions apply to the `wiki/` submodule.
 ## Validation And Git Hygiene
 
 - After wiki edits, check rendered Markdown assumptions, image paths, and page references.
+- Use the same gitmoji-prefixed conventional commit style in the wiki repository, for example `📝 docs: ...` or `🧹 chore: ...`.
 - Do not assume local wiki edits are published until the wiki repository itself is committed and pushed.
 - Do not rewrite or discard unrelated wiki history or pending changes without explicit approval.
