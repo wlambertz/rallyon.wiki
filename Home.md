@@ -19,4 +19,4 @@ Ob live in der Halle oder online von unterwegs – RallyOn! sorgt für Spannung 
 Ein System, das Badmintonturniere für alle Beteiligten smarter, einfacher und spannender macht. RallyOn! – weil Turniere mehr sein können als nur Zahlen und Tabellen.
 
 ## Weitere Ressourcen
-- [Frontend Visual Theme Exploration](design/frontend-spaceport-theme.md)
+- [Organizer Theme Brief: Swiss Brutalist Operations](design/frontend-spaceport-theme.md)
