@@ -21,28 +21,28 @@ Die gerenderten Wiki-Dateien liegen unter `wiki/Architecture/generated/tournamen
 
 ## Overview
 
-![Tournamentmgmt overview](generated/tournamentmgmt-png/components.png)
+![Tournamentmgmt overview](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/components.png)
 
 ## Administration
 
-![Administration module](generated/tournamentmgmt-png/module-administration.png)
+![Administration module](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/module-administration.png)
 
 ## Planning
 
-![Planning module](generated/tournamentmgmt-png/module-planning.png)
+![Planning module](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/module-planning.png)
 
 ## Setup
 
-![Setup module](generated/tournamentmgmt-png/module-setup.png)
+![Setup module](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/module-setup.png)
 
 ## Setup / Phases
 
-![Setup phases module](generated/tournamentmgmt-png/module-setup.phases.png)
+![Setup phases module](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/module-setup.phases.png)
 
 ## Setup / Rules
 
-![Setup rules module](generated/tournamentmgmt-png/module-setup.rules.png)
+![Setup rules module](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/module-setup.rules.png)
 
 ## Setup / Configuration
 
-![Setup configuration module](generated/tournamentmgmt-png/module-setup.configuration.png)
+![Setup configuration module](https://raw.githubusercontent.com/wiki/wlambertz/rallyon/Architecture/generated/tournamentmgmt-png/module-setup.configuration.png)
