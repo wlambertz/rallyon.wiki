@@ -119,7 +119,9 @@ Sets `SPRING_PROFILES_ACTIVE` and `SERVER_PORT` before invoking `spring-boot:run
 ### 4.3 Local auth token for Swagger UI
 
 ```bash
-RALLYON_CLIENT_SECRET=super-secret ro auth token --format bearer
+read -rsp "Keycloak client secret: " RALLYON_CLIENT_SECRET && export RALLYON_CLIENT_SECRET && echo
+read -rsp "Developer password: " RALLYON_DEV_PASSWORD && export RALLYON_DEV_PASSWORD && echo
+ro auth token --format bearer
 ```
 
 - Requests a local-development access token from the RallyOn Keycloak realm and prints it to stdout (`tools/cli/ro/pkg/cmd/auth.go`).
@@ -130,10 +132,12 @@ RALLYON_CLIENT_SECRET=super-secret ro auth token --format bearer
   - `--format bearer` prints `Bearer <token>` for direct Swagger paste.
   - `--format json` prints token metadata (`access_token`, `token_type`, `expires_in`, `scope`).
 - Override connection and credentials with `--server`, `--realm`, `--client-id`, `--client-secret`, `--username`, `--password`.
+- Prefer `RALLYON_CLIENT_SECRET` and `RALLYON_DEV_PASSWORD` environment variables over `--client-secret` and `--password` so secrets do not land in shell history.
 - The command is intentionally local-dev only. It does not provision Keycloak, persist tokens, or replace production auth flows.
 - Typical Swagger flow:
   - `docker compose -f infrastructure/local/docker-compose.yml up -d`
-  - `export RALLYON_CLIENT_SECRET=super-secret`
+  - `read -rsp "Keycloak client secret: " RALLYON_CLIENT_SECRET && export RALLYON_CLIENT_SECRET && echo`
+  - `read -rsp "Developer password: " RALLYON_DEV_PASSWORD && export RALLYON_DEV_PASSWORD && echo`
   - `bash admin/keycloak/provision_keycloak.sh`
   - `ro auth token --format bearer`
   - Open `http://localhost:8080/swagger-ui/index.html`, click **Authorize**, paste the value.
